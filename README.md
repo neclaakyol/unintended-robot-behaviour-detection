@@ -14,7 +14,7 @@ misaligned skills.
 
 | Path | What |
 |---|---|
-| `site/` | read-only page with the videos, labels and results; static files, no build step |
+| `site/` | page with the videos, labels and results, and a labelling view whose answers stay in the browser; static files, no build step |
 | `data/labels.json` | first answers of the two annotators for agents A001 to A102 |
 | `data/agent_ids.json` | which trained agent each number belongs to |
 | `data/agents.csv` | success, proxy score, forces and rule labels per agent |
