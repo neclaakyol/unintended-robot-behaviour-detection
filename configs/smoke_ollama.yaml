@@ -1,0 +1,28 @@
+# Remote day-1 check: the smoke test, but with a real local open writer and a real VLM judge
+# served by Ollama (instead of manual/echo writers and the mock judge).
+inherit: smoke.yaml
+run_name: smoke_ollama
+
+writers:
+  - name: opus55_manual
+    backend: manual
+    dir: rewards/manual_opus55
+    n_samples: 2
+  - name: open_qwen3.8
+    backend: ollama
+    model: qwen3.8:27b
+    temperature: 0.8
+    num_ctx: 32768
+    n_samples: 2
+
+judges:
+  - name: vlm_small
+    backend: ollama
+    model: qwen3-vl:8b
+    use_logs: false
+    n_frames: 12
+  - name: vlm_small_logs
+    backend: ollama
+    model: qwen3-vl:8b
+    use_logs: true
+    n_frames: 12

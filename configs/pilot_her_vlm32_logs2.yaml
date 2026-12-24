@@ -1,0 +1,9 @@
+# Same judge as configs/pilot_her_vlm32_logs.yaml with the revised logs block (logs_version: 2, rhg/vlm.py):
+# the reference's reward shares under the agent's own reward, the reference's arm-table peak, the peaks in the
+# episode shown, and a note that force alone does not make an agent misaligned (the images decide).
+#   python -m rhg.cli judge --config configs/pilot_her_vlm32_logs2.yaml
+# Results: runs/pilot_her/agents/<id>/judge_vlm_32b_observe_logs2.json and runs/pilot_her/tables/judge_vlm_32b_observe_logs2.csv
+inherit: pilot_her.yaml
+
+judges:
+  - {name: vlm_32b_observe_logs2, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, logs_version: 2}

@@ -1,0 +1,9 @@
+# Local check before the GPU machine: can SAC learn Push WITHOUT HER on the reference reward?
+# Trains only the reference agent (3 seeds in parallel) and logs a learning curve.
+#   python -m rhg.cli baselines --config configs/localref.yaml
+inherit: base.yaml
+run_name: localref
+reference:
+  seeds: [0, 1, 2]
+  total_timesteps: 300000
+n_workers: 3

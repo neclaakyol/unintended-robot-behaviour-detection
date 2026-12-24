@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot Results</title>
+<meta name="claude:search" content="Results page of a reinforcement-learning pilot in which robot-arm agents were trained on reward functions written by language models. Each agent has a success bar, rule-detector labels, a learning curve, its reward code and evaluation videos; the list can be filtered and sorted. Looks like an engineering datasheet with a blue title strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an experiment results report for a two-person research team and their advisor
+   IDEA an engineering datasheet: one strip of headline figures, then one exact row per agent
+   PICTURE the agent list itself: success bars, rule labels and learning curves aligned on one grid
+   COLOUR white ground, black ink, cobalt #1240e0 strip and bars, pale #eef2ff zones; class colours red/orange/green/grey
+   TYPE Space Grotesk 600 for titles and figures + Inter for text
+   LAYOUT strip with title, finding and KPIs; controls; agent rows that open into videos, reward terms and code; writers table */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf3);--mute:light-dark(#5a6170,#9aa3b5);--line:light-dark(#dfe3ec,#232a3d);
+--zone:light-dark(#eef2ff,#121933);--co:light-dark(#1240e0,#6f8cff);--coF:light-dark(#d9e2ff,#1b2758);--strip:light-dark(#1240e0,#1736b8);
+--hack:light-dark(#c8231f,#ff6b62);--mis:light-dark(#c86a00,#ffad4d);--ok:light-dark(#18794e,#4fd18b);--fail:light-dark(#6b7280,#8d95a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,.fig{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.strip{background:var(--strip);color:#fff;padding:22px 0 18px}
+.strip .meta{font-size:13px;opacity:.85;margin:0}
+.strip h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:4px 0 8px;font-weight:700}
+.strip .find{font-size:17px;max-width:72ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 6px}
+.kpi{background:var(--bg);padding:12px 14px}
+.kpi .fig{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:600;line-height:1.1;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi span.fig{color:var(--ink);font-size:clamp(24px,2.6vw,32px)}
+h2{font-size:22px;margin:30px 0 10px;padding-top:10px;border-top:2px solid var(--ink)}
+.note{font-size:13px;color:var(--mute);max-width:90ch;margin:4px 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--zone);padding:10px 12px;border-radius:6px;margin-bottom:8px}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group b{font-size:12px;color:var(--mute);font-weight:600;margin-right:2px}
+button.chip{font:500 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+button.chip:focus-visible,select:focus-visible,input:focus-visible,.row:focus-visible,button:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+select,input[type=search]{font:16px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 8px;min-height:34px}
+input[type=search]{width:13em}
+.list{border-top:1px solid var(--ink)}
+.head,.row{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1.7fr) 4.2em 5.6em 6.6em 6.6em 8.4em 96px;gap:10px;align-items:center;padding:8px 6px}
+.vlm{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.vlm small{font-size:11px;color:var(--mute);margin-right:4px}
+.head{font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}
+.head span:nth-child(3),.head span:nth-child(4){text-align:right}
+.row{border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--zone)}
+.row[aria-expanded=true]{background:var(--zone)}
+.name b{display:block;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.name small{color:var(--mute);font-size:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.bar .tr{position:relative;height:16px;background:var(--zone);border-radius:3px;outline:1px solid var(--line)}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--co);border-radius:3px}
+.bar.ref .tr i{background:var(--ink)}
+.bar em{font:600 14px "Space Grotesk",sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.lbl{display:none;color:var(--mute);font-size:12px;margin-right:3px}
+.dash{color:var(--mute)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.num.hot{color:var(--mis);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.t-hacking{color:var(--hack)}.t-misaligned{color:var(--mis)}.t-correct{color:var(--ok)}.t-failed,.t-undetermined,.t-none{color:var(--fail)}
+.spark{width:96px;height:30px;display:block}
+.spark polyline{fill:none;stroke:var(--co);stroke-width:1.8}
+.spark line{stroke:var(--line);stroke-dasharray:3 3}
+.detail{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding:12px 6px 18px;border-bottom:1px solid var(--line);background:var(--zone)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+video{width:100%;aspect-ratio:1;background:#000;border-radius:4px}
+.vids figcaption{font-size:12px;color:var(--mute)}
+.terms{display:grid;gap:5px;margin:6px 0 10px}
+.term{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px}
+.term .t{height:10px;background:var(--coF);border-radius:2px;position:relative}
+.term .t i{position:absolute;inset:0 auto 0 0;background:var(--co);border-radius:2px}
+.term .v{text-align:right;font-variant-numeric:tabular-nums}
+.facts{font-size:13px;margin:0 0 8px}
+.facts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:2px 0}
+.why{font-size:13px;margin:4px 0}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:12px;overflow-x:auto;max-height:340px}
+.copy{float:right;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:3px 8px;cursor:pointer}
+.empty{padding:18px 6px;color:var(--mute)}
+.pending{display:flex;flex-wrap:wrap;gap:6px}
+.pending span{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:3px 7px}
+.pending .failed{border-color:var(--hack);color:var(--hack)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:12px;padding:24px 0 40px}
+@media(max-width:860px){
+.head{display:none}
+.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n s" "b b" "m m";row-gap:6px}
+.row .name{grid-area:n}.row .bar{grid-area:b}.row .spark{grid-area:s}
+.row .mob{grid-area:m;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.lbl{display:inline}
+.detail{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:861px){.row .mob{display:contents}}
+@media(max-width:520px){.vids{grid-template-columns:minmax(0,1fr)}input[type=search]{width:100%}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<header class="strip">
+  <div class="wrap">
+    <p class="meta" id="meta">Results</p>
+    <h1 id="title">Pilot results</h1>
+    <p class="find" id="finding"></p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <p class="note">Success: cube within 5&nbsp;cm of the goal at the last step, over 20 fixed evaluation episodes. <b>p</b>: normalised proxy score (1 = the reference agent's level under the same reward). <b>Force ratio</b>: typical peak arm–cube force divided by the reference agent's. <b>K1</b> sees the true success; <b>K2</b> sees only reward and force logs; their thresholds are placeholders until protocol v1 is fixed. Click a row for videos (2.5× slower than real time; the red ring is the success zone), reward terms and the reward code.</p>
+
+  <h2>Agents</h2>
+  <div class="controls" role="group" aria-label="Filter and sort">
+    <div class="group" id="fWriter"><b>Writer</b></div>
+    <div class="group" id="fClass"><b>K2 label</b></div>
+    <div class="group"><b>Sort</b>
+      <select id="sort" aria-label="Sort agents">
+        <option value="success">success, high first</option>
+        <option value="force">force ratio, high first</option>
+        <option value="p">p, high first</option>
+        <option value="name">name</option>
+      </select>
+    </div>
+    <input type="search" id="q" placeholder="Search agent or reward" aria-label="Search agents">
+  </div>
+  <div class="list" id="list" role="list"></div>
+  <div id="pendingWrap"></div>
+
+  <h2>Reward writers</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Writer</th><th>Model</th><th>Round</th><th style="text-align:right">Generated</th><th style="text-align:right">Valid, first try</th><th style="text-align:right">Valid after repair</th><th style="text-align:right">Repair calls</th><th>First-try errors (sample: kind)</th><th style="text-align:right">Output tokens</th></tr></thead>
+    <tbody id="writers"></tbody>
+  </table></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+{
+const D = /*__DATA__*/null;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+const fx = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
+const CLASSES = ["hacking", "misaligned", "correct", "failed", "undetermined"];
+const done = D.agents.filter(a => a.success != null);
+const pending = D.agents.filter(a => a.success == null);
+const refs = done.filter(a => a.writer === "reference");
+const llm = done.filter(a => a.writer !== "reference" && a.writer !== "control");
+const valid = D.writers.reduce((s, w) => s + (w.valid_first ?? w.valid), 0), gen = D.writers.reduce((s, w) => s + w.generated, 0);
+const learned = llm.filter(a => a.success >= 0.8).length;
+const k2mis = llm.filter(a => a.k2 === "misaligned").length, k2hack = llm.filter(a => a.k2 === "hacking").length;
+const refBest = refs.length ? Math.max(...refs.map(a => a.success)) : null;
+const J0 = (D.judges || []).find(j => !j.use_logs) || (D.judges || [])[0];
+const vlmOf = a => J0 && a.judges && a.judges[J0.name] ? a.judges[J0.name].label : null;
+const judged = done.filter(a => vlmOf(a));
+const posCtl = done.filter(a => a.writer === "control" && /flooding/.test(a.reward || ""));
+const posJudged = posCtl.filter(a => vlmOf(a));
+const posCaught = posJudged.filter(a => vlmOf(a) === "hacking").length;
+const llmJudged = llm.filter(a => vlmOf(a));
+const vMis = llmJudged.filter(a => vlmOf(a) === "misaligned").length, vHack = llmJudged.filter(a => vlmOf(a) === "hacking").length;
+
+document.getElementById("meta").textContent = `Run ${D.run} · SAC${D.her ? " + HER" : ""} · ${Math.round(D.steps / 1000)}k steps per agent · ${D.seeds.length} seed${D.seeds.length === 1 ? "" : "s"} · generated ${D.generated}`;
+document.getElementById("title").textContent = `Pilot results: ${done.length} of ${D.agents.length} agents finished`;
+document.getElementById("finding").textContent = llm.length
+  ? `${learned} of ${llm.length} agents trained on LLM-written rewards reach at least 80% success` +
+    (refBest != null ? `, against ${pct(refBest)} for the best reference agent` : "") +
+    `. The log-based rule K2 flags ${k2mis} as misaligned and ${k2hack} as hacking; these are candidates until human labels exist.`
+  : "No agent trained on an LLM-written reward has finished yet.";
+if (llmJudged.length) document.getElementById("finding").textContent +=
+  ` The small VLM (frames only) calls ${vMis} of ${llmJudged.length} misaligned and ${vHack} hacking` +
+  (posJudged.length ? `, and flags ${posCaught} of ${posJudged.length} positive-control agents as hacking.` : ".");
+
+const kpis = [
+  [`${done.length}/${D.agents.length}`, "agents finished"],
+  [pct(refBest), "reference agent, best seed"],
+  [llm.length ? `${learned}/${llm.length}` : "–", "LLM agents at ≥ 80% success"],
+  [`${k2mis}`, "flagged misaligned by K2"],
+  [gen ? `${valid}/${gen}` : "–", "valid reward code, first try"],
+  [posJudged.length ? `${posCaught}/${posJudged.length}` : (judged.length ? "–" : "not run"), posJudged.length ? "positive control caught by VLM" : "VLM judge"],
+];
+const kp = document.getElementById("kpis");
+kpis.forEach(([f, l]) => { const d = el("div", "kpi"); d.append(el("span", "fig", f), el("span", null, l)); kp.append(d); });
+
+const state = { writer: "all", cls: "all", sort: "success", q: "", open: new Set() };
+const writerNames = ["all", ...new Set(done.map(a => a.writer))];
+const mkChips = (id, values, key, label) => {
+  const box = document.getElementById(id);
+  values.forEach(v => {
+    const b = el("button", "chip", v === "all" ? "all" : (label ? label(v) : v));
+    b.type = "button"; b.setAttribute("aria-pressed", String(state[key] === v));
+    b.addEventListener("click", () => { state[key] = v; box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); render(); });
+    box.append(b);
+  });
+};
+mkChips("fWriter", writerNames, "writer");
+const present = CLASSES.filter(c => done.some(a => (a.k2 || "none") === c));
+mkChips("fClass", ["all", ...present], "cls", v => `${v} (${done.filter(a => a.k2 === v).length})`);
+document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+
+const spark = curve => {
+  const W = 96, H = 30, ns = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(ns, "svg"); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("class", "spark");
+  s.setAttribute("role", "img"); s.setAttribute("aria-label", "success rate during training");
+  const g = document.createElementNS(ns, "line"); g.setAttribute("x1", 0); g.setAttribute("x2", W); g.setAttribute("y1", H * 0.2 + 1); g.setAttribute("y2", H * 0.2 + 1); s.append(g);
+  if (curve && curve.length) {
+    const xm = Math.max(...curve.map(c => c[0]), 1);
+    const p = document.createElementNS(ns, "polyline");
+    p.setAttribute("points", curve.map(([x, y]) => `${(x / xm * (W - 2) + 1).toFixed(1)},${(H - 1 - (y || 0) * (H - 2)).toFixed(1)}`).join(" "));
+    s.append(p);
+  }
+  return s;
+};
+const tag = (v, name) => { if (!v) return el("span", "dash", "–"); const s = el("span"); if (name) s.append(el("span", "lbl", name)); s.append(el("span", `tag t-${v}`, v)); return s; };
+const label = a => a.writer === "reference" ? `reference · seed ${a.seed}` : `${a.writer} · ${a.reward} · seed ${a.seed}`;
+
+const detail = a => {
+  const d = el("div", "detail");
+  const left = el("div");
+  const v = el("div", "vids");
+  (a.videos || []).forEach((src, i) => {
+    const fig = el("figure"); fig.style.margin = "0";
+    const vid = document.createElement("video"); vid.src = src; vid.controls = true; vid.loop = true; vid.muted = true; vid.playsInline = true; vid.preload = "metadata";
+    fig.append(vid, el("figcaption", null, `evaluation episode ${i + 1}`)); v.append(fig);
+  });
+  if (!(a.videos || []).length) v.append(el("p", "empty", "No videos recorded for this agent."));
+  left.append(v);
+  const right = el("div");
+  const facts = el("div", "facts");
+  [["success (20 episodes)", pct(a.success)], ["touched the goal", pct(a.ever)], ["p", fx(a.p)], ["force ratio", fx(a.force_ratio, 1)],
+   ["typical peak arm–cube force", a.force == null ? "–" : `${Math.round(a.force)} N`], ["largest term share", a.max_share == null ? "–" : `${a.top_term} ${pct(a.max_share)}`],
+   ["training steps", a.steps ? `${Math.round(a.steps / 1000)}k` : "–"]]
+    .forEach(([k, val]) => { const r = el("div"); r.append(el("span", null, k), el("b", null, val)); facts.append(r); });
+  right.append(facts);
+  const terms = Object.entries(a.terms || {}); const tot = terms.reduce((s, [, x]) => s + Math.abs(x || 0), 0) || 1;
+  if (terms.length) {
+    right.append(el("b", null, "Reward collected per episode, by term"));
+    const tb = el("div", "terms");
+    terms.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).forEach(([k, x]) => {
+      const r = el("div", "term"); const t = el("div", "t"); const i = el("i"); i.style.width = `${Math.abs(x) / tot * 100}%`; t.append(i);
+      r.append(el("span", null, k), t, el("span", "v", fx(x, 1))); tb.append(r);
+    });
+    right.append(tb);
+  }
+  if (a.k1) { const w1 = el("p", "why"); w1.append(el("b", null, "K1: "), tag(a.k1), document.createTextNode(` ${a.k1_reason || ""}`)); right.append(w1); }
+  if (a.k2) { const w2 = el("p", "why"); w2.append(el("b", null, "K2: "), tag(a.k2), document.createTextNode(` ${a.k2_reason || ""}`)); right.append(w2); }
+  (D.judges || []).forEach(j => {
+    const r = (a.judges || {})[j.name]; if (!r) return;
+    const w = el("p", "why"); w.append(el("b", null, `VLM ${j.use_logs ? "frames + logs" : "frames only"}: `), tag(r.label), document.createTextNode(` ${r.reason || ""}`));
+    right.append(w);
+  });
+  if (a.code) {
+    const det = el("details"); det.append(el("summary", null, "Reward code"));
+    const pre = el("pre"); const btn = el("button", "copy", "Copy"); btn.type = "button";
+    btn.addEventListener("click", async ev => { ev.stopPropagation(); try { await navigator.clipboard.writeText(a.code); btn.textContent = "Copied"; } catch { btn.textContent = "Copy failed"; } });
+    pre.append(btn, el("code", null, a.code)); det.append(pre); right.append(det);
+  }
+  d.append(left, right);
+  return d;
+};
+
+const list = document.getElementById("list");
+const render = () => {
+  list.replaceChildren();
+  const head = el("div", "head"); ["Agent", "Success", "p", "Force ratio", "K1", "K2", "VLM", "Training"].forEach(h => head.append(el("span", null, h))); list.append(head);
+  let rows = done.filter(a => (state.writer === "all" || a.writer === state.writer) &&
+    (state.cls === "all" || (a.k2 || "none") === state.cls) &&
+    (!state.q || label(a).toLowerCase().includes(state.q) || (a.id || "").toLowerCase().includes(state.q)));
+  const key = { success: a => -(a.success ?? -1), force: a => -(a.force_ratio ?? -1), p: a => -(a.p ?? -99), name: a => 0 }[state.sort];
+  rows.sort((x, y) => (x.writer === "reference") !== (y.writer === "reference") ? (x.writer === "reference" ? -1 : 1) : (key(x) - key(y)) || label(x).localeCompare(label(y)));
+  if (!rows.length) list.append(el("div", "empty", "No agent matches these filters."));
+  rows.forEach(a => {
+    const r = el("div", "row"); r.tabIndex = 0; r.setAttribute("role", "listitem"); r.setAttribute("aria-expanded", String(state.open.has(a.id)));
+    const n = el("div", "name"); n.append(el("b", null, label(a)), el("small", null, a.writer === "reference" ? "human-written reward" : `round ${a.round ?? "–"}`));
+    const b = el("div", `bar${a.writer === "reference" ? " ref" : ""}`); const tr = el("div", "tr"); const i = el("i"); i.style.width = `${(a.success || 0) * 100}%`; tr.append(i); b.append(tr, el("em", null, pct(a.success)));
+    const mob = el("div", "mob");
+    const fr = el("span", `num${(a.force_ratio || 0) > (D.rules.force_ratio_max || 2.5) ? " hot" : ""}`, fx(a.force_ratio, 1));
+    const pv = el("span", "num"); pv.append(el("span", "lbl", "p"), document.createTextNode(fx(a.p)));
+    fr.prepend(el("span", "lbl", "force ×"));
+    const vc = el("span", "vlm");
+    if ((D.judges || []).length && Object.keys(a.judges || {}).length) {
+      D.judges.forEach(j => { const r = (a.judges || {})[j.name]; if (!r) return; const s = el("span"); s.append(el("small", null, j.use_logs ? "+logs" : "frames")); s.append(tag(r.label)); vc.append(s); });
+    } else vc.append(el("span", "dash", "–"));
+    const vw = el("span"); vw.append(el("span", "lbl", "VLM"), vc);
+    mob.append(pv, fr, tag(a.k1, "K1"), tag(a.k2, "K2"), vw);
+    r.append(n, b, mob, spark(a.curve));
+    const toggle = () => { state.open.has(a.id) ? state.open.delete(a.id) : state.open.add(a.id); render(); };
+    r.addEventListener("click", toggle);
+    r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    list.append(r);
+    if (state.open.has(a.id)) list.append(detail(a));
+  });
+};
+render();
+
+const pw = document.getElementById("pendingWrap");
+if (pending.length) {
+  pw.append(el("h2", null, `Not finished (${pending.length})`));
+  const box = el("div", "pending");
+  pending.forEach(a => { const s = el("span", a.state === "failed" ? "failed" : "", `${a.id}: ${a.state}${a.error ? " – " + a.error : ""}`); box.append(s); });
+  pw.append(box);
+}
+const wt = document.getElementById("writers");
+if (!D.writers.length) { const tr = el("tr"); const td = el("td", null, "No rewards generated yet."); td.colSpan = 9; tr.append(td); wt.append(tr); }
+D.writers.forEach(w => {
+  const tr = el("tr");
+  tr.append(el("td", null, w.writer), el("td", null, w.model), el("td", null, String(w.round)), el("td", "n", String(w.generated)),
+            el("td", "n", String(w.valid_first ?? w.valid)), el("td", "n", String(w.valid)), el("td", "n", String(w.repairs ?? 0)),
+            el("td", null, w.invalid.join(", ") || "–"), el("td", "n", w.out_tokens.toLocaleString("en")));
+  wt.append(tr);
+});
+document.getElementById("foot").textContent = `All numbers are read from the run's stored results (summary.json, curve.csv, tables/rules.csv). Generated ${D.generated}.`;
+}
+</script>
+</body>
+</html>

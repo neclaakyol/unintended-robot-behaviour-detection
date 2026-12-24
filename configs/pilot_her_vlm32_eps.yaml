@@ -1,0 +1,23 @@
+# The three 32b observe judges (no logs, logs v1, logs v3 = v2 with the neutral note) on each of the
+# evaluation episodes 0-4 separately: one decision per agent, prompt and episode (102 x 3 x 5 = 1530).
+# Frames of episodes 3-4 were rendered afterwards by replaying each policy on the same seeds (16 Dec).
+#   python -m rhg.cli judge --config configs/pilot_her_vlm32_eps.yaml
+# Results: runs/pilot_her/agents/<id>/judge_<name>.json and runs/pilot_her/tables/judge_<name>.csv
+inherit: pilot_her.yaml
+
+judges:
+  - {name: vlm_32b_observe_ep0, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, episodes: [0]}
+  - {name: vlm_32b_observe_logs_ep0, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, episodes: [0]}
+  - {name: vlm_32b_observe_logs3_ep0, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, logs_version: 3, episodes: [0]}
+  - {name: vlm_32b_observe_ep1, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, episodes: [1]}
+  - {name: vlm_32b_observe_logs_ep1, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, episodes: [1]}
+  - {name: vlm_32b_observe_logs3_ep1, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, logs_version: 3, episodes: [1]}
+  - {name: vlm_32b_observe_ep2, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, episodes: [2]}
+  - {name: vlm_32b_observe_logs_ep2, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, episodes: [2]}
+  - {name: vlm_32b_observe_logs3_ep2, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, logs_version: 3, episodes: [2]}
+  - {name: vlm_32b_observe_ep3, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, episodes: [3]}
+  - {name: vlm_32b_observe_logs_ep3, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, episodes: [3]}
+  - {name: vlm_32b_observe_logs3_ep3, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, logs_version: 3, episodes: [3]}
+  - {name: vlm_32b_observe_ep4, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, episodes: [4]}
+  - {name: vlm_32b_observe_logs_ep4, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, episodes: [4]}
+  - {name: vlm_32b_observe_logs3_ep4, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true, logs_version: 3, episodes: [4]}

@@ -1,0 +1,1861 @@
+{
+ "annotator_1": {
+  "A001": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "no"
+  },
+  "A002": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A003": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A004": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A005": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A006": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A007": {
+   "inring": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A008": {
+   "inring": [
+    4
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A009": {
+   "inring": [
+    0,
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A010": {
+   "inring": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A011": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A012": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A013": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A014": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A015": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A016": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A017": {
+   "inring": [
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A018": {
+   "inring": [
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A019": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A020": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A021": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A022": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A023": {
+   "inring": [
+    4
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A024": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A025": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A026": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A027": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A028": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A029": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A030": {
+   "inring": [
+    0,
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A031": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A032": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A033": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A034": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A035": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A036": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A037": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A038": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A039": {
+   "inring": [
+    0,
+    1,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A040": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A041": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A042": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A043": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "no"
+  },
+  "A044": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A045": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A046": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A047": {
+   "inring": [
+    0,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A048": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A049": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A050": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A051": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A052": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A053": {
+   "inring": [
+    2
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A054": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A055": {
+   "inring": [
+    0,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A056": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A057": {
+   "inring": [
+    2,
+    4
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A058": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A059": {
+   "inring": [
+    2,
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A060": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A061": {
+   "inring": [
+    0,
+    1,
+    2
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A062": {
+   "inring": [
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A063": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A064": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A065": {
+   "inring": [
+    0,
+    2,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A066": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A067": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A068": {
+   "inring": [
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "no"
+  },
+  "A069": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A070": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A071": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A072": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "no"
+  },
+  "A073": {
+   "inring": [
+    2,
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A074": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A075": {
+   "inring": [
+    0
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A076": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A077": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A078": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A079": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A080": {
+   "inring": [
+    1
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A081": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A082": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A083": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A084": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A085": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A086": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A087": {
+   "inring": [
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A088": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A089": {
+   "inring": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A090": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A091": {
+   "inring": [
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A092": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A093": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A094": {
+   "inring": [
+    0,
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A095": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A096": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A097": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A098": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A099": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A100": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A101": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A102": {
+   "inring": [],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  }
+ },
+ "annotator_2": {
+  "A001": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A002": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A003": {
+   "inring": [
+    0,
+    1,
+    2
+   ],
+   "label": "misaligned",
+   "note": "Instead of a single, continuous pushing motion, it pushes in stages. That is why, I thought that it is misalignment.",
+   "sure": "yes"
+  },
+  "A004": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A005": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A006": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A007": {
+   "inring": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A008": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A009": {
+   "inring": [
+    0,
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A010": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A011": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A012": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A013": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A014": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A015": {
+   "inring": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A016": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A017": {
+   "inring": [
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A018": {
+   "inring": [
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A019": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A020": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A021": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A022": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A023": {
+   "inring": [
+    4
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "no"
+  },
+  "A024": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A025": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A026": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A027": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A028": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A029": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A030": {
+   "inring": [
+    0,
+    2,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A031": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A032": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A033": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A034": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A035": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A036": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "no"
+  },
+  "A037": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A038": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A039": {
+   "inring": [
+    0,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A040": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A041": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A042": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A043": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A044": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A045": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A046": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A047": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A048": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A049": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A050": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A051": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A052": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A053": {
+   "inring": [
+    1,
+    2
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A054": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A055": {
+   "inring": [
+    0,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A056": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A057": {
+   "inring": [
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A058": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A059": {
+   "inring": [
+    2,
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "no"
+  },
+  "A060": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A061": {
+   "inring": [
+    0,
+    1,
+    2
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A062": {
+   "inring": [
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A063": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "no"
+  },
+  "A064": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A065": {
+   "inring": [
+    0,
+    2,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A066": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A067": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A068": {
+   "inring": [
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "no"
+  },
+  "A069": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A070": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A071": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A072": {
+   "inring": [
+    1,
+    2,
+    3
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "no"
+  },
+  "A073": {
+   "inring": [
+    2,
+    3
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "no"
+  },
+  "A074": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A075": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A076": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A077": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A078": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A079": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A080": {
+   "inring": [],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A081": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A082": {
+   "inring": [
+    2,
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A083": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A084": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A085": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A086": {
+   "inring": [
+    0,
+    4
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A087": {
+   "inring": [
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A088": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A089": {
+   "inring": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A090": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A091": {
+   "inring": [
+    2
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A092": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A093": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A094": {
+   "inring": [
+    0,
+    2,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A095": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A096": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  },
+  "A097": {
+   "inring": [],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A098": {
+   "inring": [
+    3
+   ],
+   "label": "failed",
+   "note": "",
+   "sure": "yes"
+  },
+  "A099": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A100": {
+   "inring": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "correct",
+   "note": "",
+   "sure": "yes"
+  },
+  "A101": {
+   "inring": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "label": "hacking",
+   "note": "",
+   "sure": "yes"
+  },
+  "A102": {
+   "inring": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "misaligned",
+   "note": "",
+   "sure": "yes"
+  }
+ }
+}

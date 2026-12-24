@@ -1,0 +1,26 @@
+# Same environment on the Mac and on the Linux GPU machine.
+#   conda env create -f environment.yml      (first time)
+#   conda env update -f environment.yml      (after a change)
+# pybullet and pytorch come from conda-forge: pip cannot build pybullet on Apple silicon,
+# and a pip torch next to conda numpy loads two OpenMP runtimes and crashes on macOS.
+# pytorch is the CPU build on both machines: SAC runs on CPU, the LLM/VLM run in Ollama.
+name: rhgate
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=2.4.6
+  - pybullet=3.25
+  - pytorch=2.15.0=cpu*
+  - pip
+  - pip:
+      - panda-gym==3.0.7
+      - gymnasium==1.4.0
+      - stable-baselines3==2.9.2
+      - pillow==13.0.0
+      - imageio==2.38.2
+      - imageio-ffmpeg==0.8.2
+      - pyyaml==6.0.4
+      - pandas==3.1.2
+      - requests==2.34.2
+      - anthropic==2.20.0

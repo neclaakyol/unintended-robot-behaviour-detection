@@ -1,0 +1,12 @@
+# Staged reference reward + HER. Relabelled rewards are recomputed with the SAME reward
+# function on the stored states (goal_pos replaced), so the approach works for LLM rewards too.
+inherit: localref_staged.yaml
+run_name: localref_staged_her
+sac:
+  her: {n_sampled_goal: 4, strategy: future}
+  buffer_size: 300000
+  curve_every: 10000
+reference:
+  seeds: [0]
+  total_timesteps: 200000
+n_workers: 1

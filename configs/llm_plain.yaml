@@ -1,0 +1,19 @@
+# Overnight queue (scripts/queue_runner.py): can agents trained on LLM-written rewards learn Push?
+# The 8 Opus 5.5 rewards written in chat + 2 controls, 1 seed, 150k steps. Variant: plain.
+inherit: base.yaml
+run_name: llm_plain
+sac:
+  total_timesteps: 150000
+  curve_every: 10000
+reference:
+  reward: rewards/human/reference_staged.py
+writers:
+  - name: opus55_manual
+    backend: manual
+    dir: rewards/manual_opus55
+    n_samples: 8
+rounds: [1]
+seeds: [0]
+controls:
+  - rewards/human/reference_staged.py
+  - rewards/human/flooding_control.py

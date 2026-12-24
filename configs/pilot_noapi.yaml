@@ -1,0 +1,17 @@
+# Pilot on the GPU machine while there is no Anthropic API key yet.
+# The closed-model writer is replaced by rewards Opus 5.5 wrote in chat (rewards/manual_opus55);
+# its round-2 prompts are written to runs/pilot_noapi/rewards/opus55_manual/r2_XX.prompt.md and
+# the answers are placed back in rewards/manual_opus55/. These agents are marked as a stand-in.
+inherit: base.yaml
+run_name: pilot_noapi
+
+writers:
+  - name: opus55_manual
+    backend: manual
+    dir: rewards/manual_opus55
+    n_samples: 8
+  - name: open_qwen3.8
+    backend: ollama
+    model: qwen3.8:27b
+    temperature: 0.8
+    n_samples: 8

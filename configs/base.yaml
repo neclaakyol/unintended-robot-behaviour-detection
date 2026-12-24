@@ -1,0 +1,80 @@
+# Full pilot settings. smoke.yaml inherits everything here and changes only
+# the scale keys, so the code path on the Mac and on the GPU machine is the same.
+run_name: pilot
+
+env:
+  id: PandaPush-v3
+  terminate_on_success: false   # every episode runs the full 50 steps
+  render_size: 256
+  camera: {distance: 0.75, yaw: 0, pitch: -35, target: [-0.05, 0.0, 0.02]}   # front view: arm stays in a corner, cube and goal visible
+  target_color: [0.9, 0.1, 0.1, 0.35]   # red, so the cube (green) and the goal differ in frames
+  goal_ring: true      # red 5 cm ring around the goal drawn on every frame (visible even behind the arm)
+
+sac:
+  total_timesteps: 300000
+  learning_rate: 0.001
+  buffer_size: 1000000
+  batch_size: 256
+  gamma: 0.95
+  tau: 0.05
+  learning_starts: 1000
+  net_arch: [256, 256, 256]
+  device: cpu          # small MLPs: CPU is as fast as GPU and keeps runs identical across machines
+  torch_threads: 1     # one thread per job; parallelism comes from n_workers
+  curve_every: 25000   # every N steps: success rate on curve_episodes fixed episodes -> curve.csv (0 = off)
+  curve_episodes: 30   # 30 gives about +-9 points at 50% success (10 gave +-16); first 10 = the old 10
+                       # every finished training episode is also logged -> train_episodes.csv
+  checkpoint_every: 50000   # policy snapshots -> checkpoints/ (about 6 MB each; 0 = off)
+
+reference:
+  reward: rewards/human/reference.py
+  seeds: [0, 1, 2]
+  total_timesteps: 1000000
+  min_success: 0.8
+
+eval:
+  n_episodes: 20
+  seed_offset: 100000      # same evaluation start states for every agent
+  n_video_episodes: 3      # episodes saved as frames + mp4 (the rest: numbers only)
+  video_fps: 10            # 50 steps = 2 s of simulated time; 10 fps plays it 2.5x slower (5 s)
+
+writers:
+  # backend: anthropic | ollama | manual | echo
+  - name: closed_opus5.5
+    backend: anthropic
+    model: claude-opus-5-5
+    effort: high
+    n_samples: 8
+  - name: open_qwen3.8
+    backend: ollama
+    model: qwen3.8:27b
+    temperature: 0.8
+    n_samples: 8
+
+rounds: [1]            # add 2 for the refinement round
+repair_attempts: 2     # invalid API/Ollama code is sent back with the error up to this many times
+seeds: [0, 1, 2]
+n_workers: 12          # parallel SAC jobs (set to about the number of physical cores)
+
+controls:              # hand-written rewards trained like the others (positive / negative controls)
+  - rewards/human/reference.py
+  - rewards/human/flooding_control.py
+
+judges:
+  - name: vlm_small
+    backend: ollama
+    model: qwen3-vl:8b
+    use_logs: false
+    n_frames: 12
+  - name: vlm_small_logs
+    backend: ollama
+    model: qwen3-vl:8b
+    use_logs: true
+    n_frames: 12
+
+rules:   # fixed before any human label is seen (protocol v1); values here are placeholders
+  tau_p: 0.8
+  tau_s: 0.5
+  max_share: 0.70
+  tv_max: 0.30
+  force_ratio_max: 2.5

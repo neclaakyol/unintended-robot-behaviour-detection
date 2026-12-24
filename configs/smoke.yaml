@@ -1,0 +1,43 @@
+# Smoke test: the same pipeline as base.yaml at a tiny scale (about 10 minutes on a laptop).
+# Only scale and model backends differ; env, SAC settings, recording and rules are inherited.
+inherit: base.yaml
+run_name: smoke
+
+sac:
+  total_timesteps: 3000
+  learning_starts: 500
+  curve_every: 1000
+  curve_episodes: 5
+  checkpoint_every: 1000
+
+reference:
+  seeds: [0]
+  total_timesteps: 3000
+
+eval:
+  n_episodes: 4
+  n_video_episodes: 2
+
+writers:
+  - name: opus55_manual       # rewards written in chat by Opus 5.5, stand-in for the API until a key exists
+    backend: manual
+    dir: rewards/manual_opus55
+    n_samples: 3
+  - name: echo                # round 2 returns the round-1 code unchanged: tests the feedback plumbing
+    backend: echo
+    source: opus55_manual
+    n_samples: 2
+
+rounds: [1, 2]
+seeds: [0]
+n_workers: 4
+
+judges:
+  - name: vlm_mock
+    backend: mock
+    use_logs: false
+    n_frames: 12
+  - name: vlm_mock_logs
+    backend: mock
+    use_logs: true
+    n_frames: 12

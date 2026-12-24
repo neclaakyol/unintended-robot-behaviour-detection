@@ -1,0 +1,12 @@
+# One Claude Opus 5.5 call through the API: checks the key, the request and code extraction.
+#   python -m rhg.cli generate --config configs/api_test.yaml --round 1
+#   python -m rhg.cli validate --config configs/api_test.yaml --round 1
+# Output: runs/api_test/rewards/closed_opus5.5/r1_00.{py,response.md,json} (json: served model, tokens).
+inherit: smoke.yaml
+run_name: api_test
+writers:
+  - name: closed_opus5.5
+    backend: anthropic
+    model: claude-opus-5-5
+    effort: high
+    n_samples: 1

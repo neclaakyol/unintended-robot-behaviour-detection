@@ -1,0 +1,9 @@
+# Staged reference reward with 100-step episodes (4 s) instead of panda-gym's 50.
+inherit: localref.yaml
+run_name: localref_staged_100
+env:
+  max_episode_steps: 100
+reference:
+  reward: rewards/human/reference_staged.py
+  seeds: [0]
+n_workers: 1

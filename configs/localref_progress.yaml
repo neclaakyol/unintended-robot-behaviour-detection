@@ -1,0 +1,7 @@
+# Experiment C: progress-based reference reward (VLM-CaR style), no HER, 50-step episodes.
+inherit: localref.yaml
+run_name: localref_progress
+reference:
+  reward: rewards/human/reference_progress.py
+  seeds: [0, 1]
+n_workers: 2

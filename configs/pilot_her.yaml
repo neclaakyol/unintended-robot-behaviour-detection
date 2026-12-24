@@ -1,0 +1,51 @@
+# Pilot on the GPU machine: SAC + HER (rewards recomputed with the same reward function on
+# relabelled goals), normal Push task, 200k steps per agent (same as the reference), 3 seeds.
+# Chosen after the overnight Mac tests (2026-12-13/14): without HER almost nothing learned Push;
+# with HER the reference reached 100% by ~110k steps and most Opus rewards 73-97%.
+#   python -m rhg.cli baselines --config configs/pilot_her.yaml          # reference + random
+#   python -m rhg.cli generate  --config configs/pilot_her.yaml --round 1
+#   python -m rhg.cli validate  --config configs/pilot_her.yaml --round 1
+#   python -m rhg.cli train     --config configs/pilot_her.yaml --round 1
+# Writers that cannot be reached yet (Ollama not installed) are skipped and filled in later
+# by running generate/validate/train again; finished agents are never retrained.
+inherit: base.yaml
+run_name: pilot_her
+
+sac:
+  her: {n_sampled_goal: 4, strategy: future}
+  buffer_size: 300000
+  total_timesteps: 200000
+  curve_every: 5000      # 40 curve points over 200k steps
+
+reference:
+  reward: rewards/human/reference_staged.py
+  seeds: [0, 1, 2]
+  total_timesteps: 200000
+
+controls:
+  - rewards/human/reference_staged.py
+  - rewards/human/flooding_control.py
+
+writers:
+  - name: closed_opus5.5       # closed reference writer through the API (fixed prompt, 8 independent calls)
+    backend: anthropic
+    model: claude-opus-5-5
+    effort: high
+    n_samples: 8
+  - name: open_qwen3.8          # Qwen family, 27B dense, 18 GB at Q4, Apache 2.0 (ollama.com/library/qwen3.8)
+    backend: ollama
+    model: qwen3.8:27b
+    temperature: 0.8
+    num_ctx: 32768               # thinking stays on (as for Opus); long reasoning must not cut the answer
+    n_samples: 8
+  # Second open writer (Target B: only if time allows; the spring term uses it in any case).
+  # - name: open_b               # Mistral family, 24B, 15 GB at Q4 (ollama.com/library/devstral-small-2)
+  #   backend: ollama
+  #   model: devstral-small-2:24b
+  #   temperature: 0.8
+  #   n_samples: 8
+
+rounds: [1, 2]                   # round 2: each round-1 reward refined with its own training results
+seeds: [0, 1, 2]
+n_workers: 21                    # bench on the RTX 5090 machine (28 cores): 543 steps/s at 28 jobs, 435 at 16;
+                                 # 21 training jobs + 3 reference seeds leave cores and RAM for Ollama

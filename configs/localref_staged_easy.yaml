@@ -1,0 +1,11 @@
+# Experiment D: staged reference reward on an easier Push: cube and goal sampled in a
+# 15 cm x 15 cm square instead of panda-gym's 30 cm x 30 cm. No HER, 50-step episodes.
+inherit: localref.yaml
+run_name: localref_staged_easy
+env:
+  goal_xy_range: 0.15
+  obj_xy_range: 0.15
+reference:
+  reward: rewards/human/reference_staged.py
+  seeds: [0, 1]
+n_workers: 2

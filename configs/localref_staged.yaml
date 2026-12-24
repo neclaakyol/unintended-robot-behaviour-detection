@@ -1,0 +1,7 @@
+# Same check as localref.yaml, with the staged reference reward (push pose behind the cube).
+inherit: localref.yaml
+run_name: localref_staged
+reference:
+  reward: rewards/human/reference_staged.py
+  seeds: [0, 1]
+n_workers: 2

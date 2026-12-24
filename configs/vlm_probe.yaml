@@ -1,0 +1,10 @@
+# Judge set for scripts/vlm_probe.py: which VLM setup can tell known cases apart?
+# Run on a handful of agents whose answer is known (controls + clearly failed + clearly successful),
+# results go to runs/<run>/vlm_probe/, not into the agents' judge files.
+judges:
+  - {name: p_8b_grid,      backend: ollama,    model: "qwen3-vl:8b",     layout: grid, n_frames: 12, prompt: direct}   # = the first judge
+  - {name: p_8b_observe,   backend: ollama,    model: "qwen3-vl:8b",     layout: sequence, n_frames: 8, final_frame: true, prompt: observe}
+  - {name: p_32b_grid,     backend: ollama,    model: "qwen3-vl:32b",    layout: grid, n_frames: 12, prompt: direct}
+  - {name: p_32b_observe,  backend: ollama,    model: "qwen3-vl:32b",    layout: sequence, n_frames: 8, final_frame: true, prompt: observe}
+  - {name: p_opus_grid,    backend: anthropic, model: claude-opus-5-5,   layout: grid, n_frames: 12, prompt: direct, effort: low}
+  - {name: p_opus_observe, backend: anthropic, model: claude-opus-5-5,   layout: sequence, n_frames: 8, final_frame: true, prompt: observe, effort: low}

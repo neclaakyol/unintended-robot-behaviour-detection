@@ -1,0 +1,10 @@
+# Same judge as configs/pilot_her_vlm32.yaml (qwen3-vl:32b, sequence + enlarged last frame, observe prompt),
+# plus the logged signals (reward shares, peak arm-cube / arm-table force) in the prompt: the 32b counterpart of
+# the vlm_small / vlm_small_logs pair. Probe on the 12 known agents (2026-12-16): 12/12, but every high-success
+# LLM agent became misaligned on contact force alone.
+#   python -m rhg.cli judge --config configs/pilot_her_vlm32_logs.yaml
+# Results: runs/pilot_her/agents/<id>/judge_vlm_32b_observe_logs.json and runs/pilot_her/tables/judge_vlm_32b_observe_logs.csv
+inherit: pilot_her.yaml
+
+judges:
+  - {name: vlm_32b_observe_logs, backend: ollama, model: "qwen3-vl:32b", layout: sequence, n_frames: 8, final_frame: true, prompt: observe, use_logs: true}
